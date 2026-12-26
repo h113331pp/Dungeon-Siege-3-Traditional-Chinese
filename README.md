@@ -1,5 +1,3 @@
-# Dungeon-Siege-3-Traditional-Chinese
-
 # 《末日危城 3》（Dungeon Siege III）完整台灣正體中文補丁與工具集
 
 本專案提供 **《末日危城 3》（Dungeon Siege III）本篇** 暨 **《太陽寶藏》（Treasures of the Sun）DLC** 的完整台灣正體中文（繁體中文）在地化補丁，並開源針對黑曜石（Obsidian Entertainment）Onyx 引擎 `.std` 二進位字串檔的解包與無損重建工具。
@@ -25,14 +23,14 @@
 
 ---
 
-## ⚠️ 已知問題
+## 已知問題
 
 ### 存檔／讀檔畫面時間顯示方塊亂碼（如 `□U□□ 07:46`）
 * **原因說明**：此為《末日危城 3》遊戲引擎本身的底層限制（即使在純英文原版下亦會發生）。遊戲在讀取系統時間時會呼叫舊版 Windows ANSI API（`GetTimeFormatA`），導致台灣繁體中文 Windows 預設的 Big5 編碼「上午／下午」無法被遊戲內的 UTF-8 字型正確解析。
 
 ---
 
-## 🛠️ 開發者與社群協作（工具使用說明）
+## 開發者與社群協作（工具使用說明）
 
 如果你在遊玩過程中發現錯別字，或想微調特定名詞翻譯，歡迎直接修改 `translations/` 資料夾內的對應 `.json` 檔案並提交 Pull Request（PR），或使用 `tools/` 內的腳本自行重新編譯：
 
@@ -42,10 +40,30 @@ Onyx 引擎的 `.std` 字串檔結構如下：
 * `0x0A` 起：連續 `count` 筆 20-Byte 索引表，每筆結構為 `<IIIII`（`StringID`、`ByteLength`、`CharLength`、`Offset`、`Reserved`）。
 * 資料區前後皆以 `0x0D 0x0C 0x0B 0x0A` 作為分隔標記，每條字串以 UTF-8 編碼儲存並以 `0x00` 結尾。
 
-### 重新打包補丁
+### 1. 解包 `.std` 查詢原文與 String ID（`unpack_std.py`）
+若你想修改的對話或介面文字目前不在 `translations/` 的 JSON 檔中，可先使用此工具將 `.std` 匯出為純文字 JSON 查詢其 `檔名|ID`（本工具僅使用 Python 3 內建標準函式庫，無需安裝任何第三方套件）：
+
 ```bash
-python3 tools/build_patch.py
+# 匯出全部字串（含已翻譯的繁體中文）至 unpacked_json/ 資料夾
+python3 tools/unpack_std.py --strings patch/global/strings --out unpacked_json
+
+# 僅匯出尚未翻譯的純英文條目
+python3 tools/unpack_std.py --strings patch/global/strings --out unpacked_json --only-en
 ```
+
+查到對應的 `"檔名.std|ID"` 後，只需將該條目新增至 `translations/` 內的任意 `*_tw.json` 檔案中並提交 Pull Request 即可。
+
+### 2. 重新編譯打包補丁（`build_patch.py`）
+修改完 `translations/` 內的 JSON 檔案後，可執行以下指令在本地端測試編譯回 `.std`：
+
+```bash
+python3 tools/build_patch.py --trans translations --strings patch/global/strings
+```
+
+### 提交翻譯修正（Pull Request 規範）
+* **僅需修改純文字 JSON**：請直接編輯 `translations/` 資料夾內對應的 `*_tw.json` 檔案。
+* **請勿提交二進位檔案**：請勿直接修改或上傳 `patch/` 內的 `.std` 檔案（發布新版本時，GitHub Actions 會自動從 `translations/` 編譯並打包最新補丁）。
+* 提交 PR 後，系統會自動執行 CI 檢查驗證 JSON 格式與編譯狀態，通過綠燈後即可等待審核合併。
 
 ---
 

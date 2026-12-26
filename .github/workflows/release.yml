@@ -1,35 +1,22 @@
-name: Build & Publish Patch Release
+name: Build Patch Release
 
 on:
-  push:
-    tags:
-      - 'v*' # 只要推送以 v 開頭的標籤（例如 v1.0.1）就會自動觸發
+  release:
+    types: [published]
 
 permissions:
-  contents: write # 賦予 Action 建立 Release 與上傳檔案的權限
+  contents: write
 
 jobs:
-  build-and-release:
+  pack:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Build .std patch files from JSON
-        run: python3 tools/build_patch.py
-
-      - name: Package patch into DS3_TW_Patch.zip
-        run: |
-          cd patch
-          zip -r ../DS3_TW_Patch.zip global gui
-
-      - name: Create GitHub Release & Upload ZIP
-        uses: softprops/action-gh-release@v2
+      - run: python3 tools/build_patch.py
+      - run: cd patch && zip -r ../DS3_TW_Patch.zip global gui
+      - uses: softprops/action-gh-release@v2
         with:
           files: DS3_TW_Patch.zip
-          generate_release_notes: true # 自動根據 Commit 紀錄產生更新日誌

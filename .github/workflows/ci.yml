@@ -1,0 +1,55 @@
+name: Validate Translations & Build
+
+on:
+  pull_request:
+    paths:
+      - 'translations/**'
+      - 'tools/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'translations/**'
+      - 'tools/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate JSON syntax & key format
+        run: |
+          python3 -c '
+          import glob, json, os, sys
+
+          files = sorted(glob.glob("translations/*_tw.json"))
+          if not files:
+              print("[ERROR] No *_tw.json files found in translations/")
+              sys.exit(1)
+
+          for jf in files:
+              try:
+                  with open(jf, "r", encoding="utf-8") as f:
+                      data = json.load(f)
+              except Exception as e:
+                  print(f"[ERROR] JSON syntax error in {jf}: {e}")
+                  sys.exit(1)
+
+              if os.path.basename(jf) != "affix_unique_tw.json":
+                  for k, v in data.items():
+                      if "|" not in k or not isinstance(v, str):
+                          print(f"[ERROR] Invalid entry in {jf}: {k}")
+                          sys.exit(1)
+
+          print(f"All {len(files)} translation JSON files passed syntax validation!")
+          '
+
+      - name: Test build_patch.py compilation
+        run: python3 tools/build_patch.py

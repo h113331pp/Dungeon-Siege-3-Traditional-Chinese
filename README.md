@@ -70,6 +70,23 @@ python3 tools/unpack_std.py --strings patch/global/strings --out unpacked_json -
 python3 tools/build_patch.py --trans translations --strings patch/global/strings
 ```
 
+### 專有名詞翻譯規範（台灣正體中文統一標準）
+
+為維持全遊戲文本一致性，提交翻譯修正（PR）時請務必遵循以下已定案之台灣正體中文譯名，嚴禁改回大陸舊譯或簡化字：
+
+* **主要人物**：
+  * **奧多**（Odo）、**馬丁·吉斯卡爾**（Marten Guiscard）、**盧卡斯**（Lucas）、**卡特琳娜**（Katarina）、**安賈莉**（Anjali）、**萊因哈特**（Reinhart）
+  * **簡恩·卡辛德**（Jeyne Kassynder）、**拉賈妮**（Rajani）、**休·蒙巴倫**（Hugh Montbarron）、**史蒂芬·岡德里克**（Stephan Gunderic）、**阿莉絲**（Alise）
+  * **拉札爾·巴斯利**（Lazar Bassili）、**蘿絲琳女王**（Queen Roslyn）、**菲尼亞斯**（Phineas）、**德馮西**（Devonsey）、**伊布森**（Ibsen）
+  * **斯韋特科格**（Sweatcog）、**翩翩老紳士／阿尚博**（Dapper Old Gent / Archambault）、**菲德爾威克**（Fiddlewick）、**泥溝**（Mudgutter）、**卡塞爾**（Kassel）、**沃爾夫**（Wulf）
+  * **艾莉諾修女**（Sister Eleanor）、**科尼利厄斯修士**（Brother Cornelius）、**莫洛奇**（Molochi）、**艾蒂安·杜·馬奈**（Etienne du Marnay）
+* **地名、勢力與種族**：
+  * **艾柏**（Ehb）、**盧肯瓦爾**（Rukkenvahl）、**渡鴉溪**（Raven's Rill）、**哀慟林**（Mournweald）、**石橋鎮**（Stonebridge）、**輝光礦坑**（Glitterdelve）
+  * **聖血墓穴**（Crypts of the Sacred Blood）、**阿蘇奈尖塔**（Spire of Azunai）、**阿拉諾伊沙漠**（Aranoi Desert）
+  * **萊斯坎齊**（Lescanzi）、**阿蘇奈**（Azunite）、**先民**（First People）、**達肯威爾獸**（Dakkenweyr）、**水鬼**（Vodyanoi）、**塞克族**（Seck）
+* **裝備詞綴規範**：
+  * 所有 `"of ..."` 後綴詞條一律採用無前導空白的全形括號格式（例如：`手砲（狂怒）`、`雙管霰彈槍（迅捷）`）。
+
 ### 提交翻譯修正（Pull Request 規範）
 * **僅需修改純文字 JSON**：請直接編輯 `translations/` 資料夾內對應的 `*_tw.json` 檔案。
 * **請勿提交二進位檔案**：請勿直接修改或上傳 `patch/` 內的 `.std` 檔案（發布新版本時，GitHub Actions 會自動從 `translations/` 編譯並打包最新補丁）。

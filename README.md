@@ -72,7 +72,7 @@ python3 tools/build_patch.py --trans translations --strings patch/global/strings
 
 ### 專有名詞翻譯規範（台灣正體中文統一標準）
 
-為維持全遊戲文本一致性，提交翻譯修正（PR）時請務必遵循以下已定案之台灣正體中文譯名，嚴禁改回大陸舊譯或簡化字：
+為維持全遊戲文本一致性，提交翻譯修正（PR）時請務必遵循以下已定案之台灣正體中文譯名，避免混用其他地區譯名或簡化字：
 
 * **主要人物**：
   * **奧多**（Odo）、**馬丁·吉斯卡爾**（Marten Guiscard）、**盧卡斯**（Lucas）、**卡特琳娜**（Katarina）、**安賈莉**（Anjali）、**萊因哈特**（Reinhart）

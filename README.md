@@ -34,6 +34,16 @@
 
 如果你在遊玩過程中發現錯別字，或想微調特定名詞翻譯，歡迎直接修改 `translations/` 資料夾內的對應 `.json` 檔案並提交 Pull Request（PR），或使用 `tools/` 內的腳本自行重新編譯：
 
+### 專案目錄與雙語對照查詢（`search_text.py`）
+
+- `reference/en/`：存放遊戲原版英文解包字串（`*_en.json`），僅供翻譯校對與語意參考，不參與補丁編譯（原始英文文本版權歸 Square Enix 與 Obsidian Entertainment 所有）。
+- 若要快速比對某句話的英文原文與現行繁中譯文，可使用內建雙語查詢工具（支援英文、中文或 String ID）：
+
+```bash
+python3 tools/search_text.py "Handcannon"
+python3 tools/search_text.py "37149"
+```
+
 ### `.std` 檔案二進位格式說明
 Onyx 引擎的 `.std` 字串檔結構如下：
 * `0x00 - 0x09`：10 Bytes 檔頭（包含魔數與版本資訊，其中 `0x06 - 0x09` 為 `uint32` 小端序字串總數 `count`）。

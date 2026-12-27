@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python3 tools/build_patch.py
+      - run: python3 tools/build_patch.py --trans translations --strings patch/global/strings
       - run: cd patch && zip -r ../DS3_TW_Patch.zip global gui
       - uses: softprops/action-gh-release@v2
         with:

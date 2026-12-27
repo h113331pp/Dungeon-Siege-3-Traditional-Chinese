@@ -52,4 +52,4 @@ jobs:
           '
 
       - name: Test build_patch.py compilation
-        run: python3 tools/build_patch.py
+        run: python3 tools/build_patch.py --trans translations --strings patch/global/strings
